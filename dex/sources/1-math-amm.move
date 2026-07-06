@@ -5,10 +5,10 @@ module simple_dex::math_amm {
     const ERROR_ZERO_LIQUIDITY: u64 = 1;
     const ERROR_INSUFFICIENT_INPUT: u64 = 2;
     
+    #[view]
     /// Calculate output amount using constant product formula
     /// Formula: x * y = k (constant)
     /// When we add dx to x, we get dy from y such that (x + dx) * (y - dy) = k
-    #[view]
     public fun get_amount_out(
         amount_in: u64,
         reserve_in: u64,
@@ -25,8 +25,8 @@ module simple_dex::math_amm {
         (numerator / denominator as u64)
     }
     
-    /// Calculate required input for desired output
     #[view]
+    /// Calculate required input for desired output
     public fun get_amount_in(
         amount_out: u64,
         reserve_in: u64,
@@ -42,8 +42,8 @@ module simple_dex::math_amm {
         ((numerator / denominator) + 1 as u64) // Add 1 to round up
     }
     
-    /// Calculate optimal amounts for adding liquidity
     #[view]
+    /// Calculate optimal amounts for adding liquidity
     public fun quote(
         amount_a: u64,
         reserve_a: u64,

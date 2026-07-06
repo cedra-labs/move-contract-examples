@@ -186,8 +186,8 @@ module simple_dex::swap {
         create_pair(lp_creator, x_metadata, y_metadata);
     }
     
-    /// Get trading pair details including token addresses and reserves
     #[view]
+    /// Get trading pair details including token addresses and reserves
     public fun get_pair_info(
         lp_metadata: Object<Metadata>
     ): (bool, u64, u64) acquires TradingPair {
