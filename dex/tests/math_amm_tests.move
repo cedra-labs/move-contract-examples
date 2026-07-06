@@ -69,19 +69,19 @@ module simple_dex::math_amm_tests {
     }
 
     #[test]
-    #[expected_failure(abort_code = 0x10002)]
+    #[expected_failure(abort_code = 0x10002, location = simple_dex::math_amm)]
     fun test_get_amount_out_zero_input_fails() {
         math_amm::get_amount_out(0, 10000, 10000);
     }
 
     #[test]
-    #[expected_failure(abort_code = 0x30001)]
+    #[expected_failure(abort_code = 0x30001, location = simple_dex::math_amm)]
     fun test_get_amount_out_zero_reserves_fails() {
         math_amm::get_amount_out(1000, 0, 10000);
     }
 
     #[test]
-    #[expected_failure(abort_code = 0x10002)]
+    #[expected_failure(abort_code = 0x10002, location = simple_dex::math_amm)]
     fun test_get_amount_in_exceeds_reserves_fails() {
         math_amm::get_amount_in(10001, 10000, 10000);
     }
