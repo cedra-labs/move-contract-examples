@@ -54,13 +54,13 @@ for toml in $(find . -type f \( -name 'Move.toml' -o -name 'move.toml' \)); do
     fi
 
     # Run tests
-    if $CLI move test 2>&1 | tee test_output.tmp; then
+$CLI move test 2>&1 | tee test_output.tmp; TEST_EXIT=${PIPESTATUS[0]}; if [ "$TEST_EXIT" -eq 0 ]; then
         echo -e "  ${GREEN}✅ PASSED${NC}"
         PASSED=$((PASSED + 1))
         PASSED_DIRS+=("$dir")
 
         # Try to extract test count
-        TEST_COUNT=$(grep -c "PASS" test_output.tmp 2>/dev/null || echo "0")
+        TEST_COUNT=$(grep -c "PASS" test_output.tmp 2>/dev/null || true)
         if [ "$TEST_COUNT" -gt 0 ]; then
             echo -e "  ${BLUE}   Tests passed: $TEST_COUNT${NC}"
         fi
